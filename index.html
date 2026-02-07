@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Fatima 🥰</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    animation:bgChange 12s infinite alternate;
+}
+
+/* LIVE BACKGROUND */
+@keyframes bgChange{
+    0%{background:linear-gradient(135deg,#ff9a9e,#fad0c4);}
+    25%{background:linear-gradient(135deg,#a18cd1,#fbc2eb);}
+    50%{background:linear-gradient(135deg,#ff758c,#ff7eb3);}
+    75%{background:linear-gradient(135deg,#fbc2eb,#a6c1ee);}
+    100%{background:linear-gradient(135deg,#fad0c4,#ffd1ff);}
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.95);
+    border-radius:25px;
+    padding:30px;
+    width:90%;
+    max-width:430px;
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,.3);
+    z-index:2;
+}
+
+h1{color:#e91e63}
+p{color:#444;line-height:1.6}
+
+.couple{font-size:80px;margin:15px 0}
+
+.question{
+    font-size:22px;
+    font-weight:bold;
+    color:#d81b60;
+}
+
+button{
+    padding:12px 30px;
+    margin:15px 10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{transform:scale(1.1)}
+
+.yes{background:#e91e63;color:#fff}
+.no{background:#ddd}
+
+.signature{
+    margin-top:20px;
+    font-size:13px;
+    color:#777;
+}
+
+/* FLOATING HEARTS & SPARKLES */
+.heart,.sparkle{
+    position:absolute;
+    animation:floatUp 6s linear infinite;
+    pointer-events:none;
+}
+
+.heart{font-size:22px}
+.sparkle{font-size:14px}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh);opacity:0}
+    20%{opacity:1}
+    100%{transform:translateY(-120vh);opacity:0}
+}
+
+/* FLOWERS */
+.flower{
+    position:absolute;
+    font-size:34px;
+    animation:fly 3s linear forwards;
+}
+
+@keyframes fly{
+    0%{transform:translateY(0) scale(.5);opacity:1}
+    100%{transform:translateY(-800px) scale(1.6);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="loveSong" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c31d5cdd1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Happy Valentine’s Day, Fatima 🥰🌹</h1>
+    <p>
+        Fatima, you are the flower that makes my heart bloom 🌸💖  
+        Every moment with you feels magical,  
+        so let me ask you something from my heart…
+    </p>
+
+    <div class="couple">👩‍❤️‍👨</div>
+
+    <div class="question">Will you be my Valentine? 💘</div>
+
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" onclick="alert('🙈 Still… you’ll always be special, Fatima 💕')">No 😅</button>
+
+    <div class="signature">👑king Farhan made it☪️</div>
+</div>
+
+<script>
+/* Floating hearts & sparkles */
+const hearts = ["💖","❤️","💘","💕"];
+const sparkles = ["✨","🌟","💫"];
+
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=4+Math.random()*4+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},500);
+
+setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.innerText=sparkles[Math.floor(Math.random()*sparkles.length)];
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),7000);
+},700);
+
+/* YES CLICK */
+function yesClicked(){
+    document.getElementById("loveSong").play();
+
+    const flowers=["🌹","🌸","🌷","💐","🌺","🌻","💖"];
+    for(let i=0;i<50;i++){
+        const f=document.createElement("div");
+        f.className="flower";
+        f.innerText=flowers[Math.floor(Math.random()*flowers.length)];
+        f.style.left=Math.random()*window.innerWidth+"px";
+        f.style.bottom="0";
+        f.style.animationDuration=2+Math.random()*2+"s";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),4000);
+    }
+
+    alert("🌹 My heart is blooming for you, Fatima 💖");
+}
+</script>
+
+</body>
+</html>
